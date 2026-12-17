@@ -13,8 +13,6 @@ VM2 a été créée à partir d’un clonage complet (Full Clone) de VM1.
 
 *Figure 1 : Création de la machine virtuelle RHEL9-GUI Clone.*
 
-## 2. Les modes d’accès réseau dans VirtualBox
-
 ## 3. Mode accès réseau NAT
 
 ### 3.1 Configuration du mode NAT
@@ -67,12 +65,14 @@ La connexion Internet est fonctionnelle en mode NAT.
 
 | Source | Destination | Ping réussi ? |
 |----------|----------|----------|
-| Hôte | VMs | Oui |
+| Hôte | VMs | Non |
 | VMs | Hôte | Oui |
-| VM1 | VM2 | Oui |
+| VM1 | VM2 | Non |
 | VMs | Internet (8.8.8.8) | Oui |
 
 *Tableau 2 : Résultats des tests de connectivité entre l’hôte, VM1, VM2 et Internet.*
+
+En NAT, chaque VM est isolée dans son propre réseau, donc les VMs ne peuvent pas se joindre entre elles.
 
 ## 4. Mode accès réseau par pont : Bridged Adapter
 
@@ -114,6 +114,8 @@ ip addr
 | VM2 : RHEL9-GUI Clone | 192.168.87.251 | 255.255.255.0 |
 
 *Tableau 3 : Adresse IP et masque réseau des machines.*
+
+Les deux VMs ont la même IP car le clonage a gardé la même adresse MAC.
 
 #### Tests de connectivité 
 
@@ -176,6 +178,8 @@ ip addr
 | VM2 : RHEL9-GUI Clone | 10.10.10.2 | 255.255.255.0 |
 
 *Tableau 5 : Adresse IP et masque réseau des machines.*
+
+Les deux VMs ont la même IP car le clonage a gardé la même adresse MAC.
 
 <img width="697" height="490" alt="image" src="https://github.com/user-attachments/assets/cb6d9150-c48d-495a-86ac-9e94bc17cadf" />
 
@@ -242,6 +246,8 @@ ip addr
 | VM2 : RHEL9-GUI Clone | 192.168.56.101 | 255.255.255.0 |
 
 *Tableau 7 : Adresse IP et masque réseau des machines.*
+
+Les deux VMs ont la même IP car le clonage a gardé la même adresse MAC.
 
 <img width="691" height="496" alt="image" src="https://github.com/user-attachments/assets/e27e1d42-86bf-4437-b790-8463849c0b4d" />
 
