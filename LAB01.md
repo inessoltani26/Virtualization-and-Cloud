@@ -37,6 +37,12 @@
 
 ## 3. Installation des suppléments invité : "Guest Additions"
 
+Avant d'installer des paquets, le système a été enregistré auprès de Red Hat pour accéder aux dépôts BaseOS et AppStream :
+
+```bash
+sudo subscription-manager register
+```
+
 ### 3.1 Installation des modules noyau nécessaires
 
 **Commandes exécutées :**
