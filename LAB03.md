@@ -63,7 +63,7 @@ sudo dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker
 
 *Figure 3 : Ajout du dépôt officiel Docker sous RHEL 9.*
 
-###### Installation de Docker CE
+#### Installation de Docker CE
 
 Docker CE a été installé à l’aide de la commande :
 
@@ -83,7 +83,7 @@ Les composants suivants ont été installés :
 
 *Figure 4 : Installation de Docker CE et de ses composants.*
 
-###### Démarrage du service Docker
+#### Démarrage du service Docker
 
 Le service Docker a été activé et démarré à l’aide des commandes suivantes :
 
@@ -146,7 +146,7 @@ Active: active (running)
 
 *Figure 7 : Vérification du service Docker après activation.*
 
-### 1.3.2 Accord des privilèges nécessaires
+#### 1.3.2 Accord des privilèges nécessaires
 
 Le groupe Docker a été vérifié puis l’utilisateur a été ajouté à ce groupe.
 
