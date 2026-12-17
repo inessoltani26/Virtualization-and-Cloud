@@ -18,7 +18,7 @@
 5.Le 1er build a duré 102,6 s, le 2ᵉ seulement 1,6 s. Les lignes `CACHED` montrent que Docker réutilise les couches déjà construites, car le `Dockerfile` et `hello.c` n'ont pas changé. Rien n'est réinstallé ni recompilé.
 
 **Réponses**
-1. Même RUN : pour que la liste des paquets soit toujours à jour, sinon le cache garde une vieille liste.
+1. Même RUN : pour que la liste des paquets soit toujours à jour. Avec deux RUN séparés, Docker garde l'ancienne liste en cache : si on ajoute un paquet plus tard, l'installation peut échouer ou prendre une vieille version.
 2. `libc6-dev` : il contient `stdio.h`, et `gcc` seul ne l'installe pas.
 3. `ubuntu:24.04` : version fixe, donc build identique à chaque fois (`ubuntu` = `latest`, qui change dans le temps).
  
@@ -56,7 +56,7 @@ Sans `-static` → erreur `exec /hello: no such file or directory`
 <img width="908" height="336" alt="image" src="https://github.com/user-attachments/assets/58a9e952-0311-476d-97b8-3b3343ba7378" />
 <img width="914" height="530" alt="image" src="https://github.com/user-attachments/assets/f62a3ac4-c20c-44f4-a3fd-d5be77abc6dd" />
 **Version1 (build) :** `docker history` montre chaque étape du Dockerfile (apt, COPY, gcc, CMD). On sait comment l'image a été faite.
-**Version3 (commit) :** une seule couche de 270 Mo, avec seulement `bash`. On ne voit pas les commandes tapées.
+**Version3 (commit) :** une seule couche ajoutée, dont la commande est seulement `bash` (celle qui a lancé le conteneur). On ne voit pas les commandes tapées.
 
 ### Comparaison des trois images
 
@@ -112,6 +112,7 @@ Sans `-static` → erreur `exec /hello: no such file or directory`
 - version2 (108 ko) : contient seulement le programme, sans Ubuntu ni gcc.
 - version1 (379 Mo) : Ubuntu + gcc, sans fichiers inutiles.
 - version3 (506 Mo) : Ubuntu + gcc avec paquets recommandés et fichiers apt non nettoyés.
+Écarts : version2 → version1 = environ 379 Mo (Ubuntu + gcc). version1 → version3 = 127 Mo de plus (paquets recommandés et fichiers apt non nettoyés).
 2. Deux raisons de préférer un Dockerfile à `docker commit`
 - Il est reproductible : on sait exactement comment l'image est faite.
 - Il se partage et se versionne dans Git, donc toute l'équipe peut le lire et le modifier.
@@ -122,3 +123,4 @@ Sans `-static` → erreur `exec /hello: no such file or directory`
 - L'image finale est minuscule et plus sûre (sans compilateur ni shell).
 6. Nettoyage :
 <img width="517" height="264" alt="image" src="https://github.com/user-attachments/assets/789d2e7a-e7cb-4cbb-a9b7-d4af1d3a6a67" />
+Espace libéré : 0B
