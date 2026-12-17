@@ -487,6 +487,7 @@ uname -a
 Résultat :
 
 Les commandes exécutées dans les conteneurs Ubuntu et CentOS affichent le même noyau Linux que celui de la machine hôte.
+Conclusion : les conteneurs partagent le noyau de leur hôte (el9). Seul le nom d'hôte change : c'est l'identifiant du conteneur.
 
 <img width="756" height="509" alt="image" src="https://github.com/user-attachments/assets/9d6a380c-430f-4db6-ab35-df07308a6d16" />
 
