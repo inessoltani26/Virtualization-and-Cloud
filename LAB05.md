@@ -6,6 +6,7 @@
 ---
  
 ## Partie 1 : Écrire le Dockerfile
+Construire l'image monsite:1.0 qui sert le site avec nginx, puis la faire évoluer en version 1.1 :
 <img width="632" height="397" alt="image" src="https://github.com/user-attachments/assets/47c29f16-73ce-4b98-9d99-225fead51f0c" />
 <img width="656" height="617" alt="image" src="https://github.com/user-attachments/assets/89a64793-09b5-4b7b-89ec-32cc21e64316" />
 <img width="646" height="561" alt="image" src="https://github.com/user-attachments/assets/fe5714cb-ca24-4156-99f8-f7df50c739ba" />
@@ -16,6 +17,7 @@
 ---
  
 ## Partie 2 : Publier l'image dans un registre
+Stocker les deux versions du site dans un registre privé et redéployer le site uniquement à partir de ce registre :
 <img width="645" height="212" alt="image" src="https://github.com/user-attachments/assets/6a00a18c-a4a1-4618-9896-871fb38d3e5a" />
 <img width="805" height="534" alt="image" src="https://github.com/user-attachments/assets/bfc0af9c-820c-4539-a0e7-5af3c254b31c" />
 <img width="648" height="191" alt="image" src="https://github.com/user-attachments/assets/3165aa92-2eb2-4bfc-bf6b-b6aa5021a2d5" />
