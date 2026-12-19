@@ -62,8 +62,45 @@ L'adresse `172.17.0.4` est une adresse privée, qui n'existe que dans le réseau
 ## Partie 4 : application Flask dans Docker
 
 ### Étape 1 : créer l’application
+<img width="610" height="275" alt="image" src="https://github.com/user-attachments/assets/e6255b6a-05db-40ae-abc7-4c5e9dbe6d35" />
 
+### Étape 2 : le Dockerfile
+<img width="464" height="193" alt="image" src="https://github.com/user-attachments/assets/54cd69d5-4691-4eb7-8a7b-ffda3a94f664" />
 
+### Étape 3 : construire et lancer
+<img width="653" height="547" alt="image" src="https://github.com/user-attachments/assets/9815d9aa-2f15-4ce0-94a0-fad0c00c3596" />
+<img width="644" height="79" alt="image" src="https://github.com/user-attachments/assets/57922d9d-dede-48f8-bc4d-8c2b16683481" />
+
+### Étape 4 : construire et lancer
+<img width="653" height="361" alt="image" src="https://github.com/user-attachments/assets/634bd3e0-8084-46b2-88b7-83afe9cb3267" />
+<img width="673" height="761" alt="image" src="https://github.com/user-attachments/assets/5e491263-f29f-4ad6-a0a2-ed5116c050bd" />
+
+## Questions de compte rendu
+
+1. Il affiche la page de test Red Hat, avec le code HTTP 403 (accès interdit). Le fichier responsable est `/etc/httpd/conf.d/welcome.conf` : il affiche cette page quand le dossier du site est vide.
+
+2. Le conteneur s'arrête (Exited (0)), et `docker ps` n'affiche que les conteneurs en marche.
+Règle : un conteneur vit tant que son processus principal tourne au premier plan.
+
+3. Apache ne connaît pas le nom du serveur (ServerName), donc il utilise l'IP du conteneur et prévient. La version 3 ajoute `ServerName localhost` dans `httpd.conf`, ce qui supprime l'avertissement.
+
+4. Comparaison des trois accès :
+- IP du conteneur : marche seulement depuis la VM. Limite : c'est une adresse interne à Docker.
+- `-p` : marche depuis la VM et depuis le PC (avec l'IP de la VM). Limite : un port de la VM par conteneur, et il faut parfois ouvrir le port dans le pare-feu.
+- `--network host` : marche depuis la VM et depuis le PC. Limite : le conteneur n'est plus isolé et le port doit être libre.
+
+5. Avec `--network host`, le conteneur utilise directement le port 80 de la VM. Si `httpd` l'occupe déjà, on obtient « Address already in use » et le conteneur s'arrête.
+
+6. `0.0.0.0` permet à Flask d'accepter les connexions de l'extérieur du conteneur. Avec `127.0.0.1`, Flask n'accepterait que les connexions venant du conteneur lui-même : l'application resterait inaccessible depuis la VM et le PC, même avec `-p`.
+
+7. Comment rendre l'application Flask accessible depuis une autre machine ?
+- Publier le port : `-p 5000:5000`.
+- Utiliser l'IP de la VM (pas celle du conteneur).
+- Mettre la VM en mode réseau pont (bridge).
+- Ouvrir le port 5000 : `firewall-cmd --permanent --add-port=5000/tcp` puis `--reload`.
+
+8. Nettoyage :
+<img width="647" height="231" alt="image" src="https://github.com/user-attachments/assets/3a518f43-c120-45b5-b8d5-8273988efd76" />
 
 
 
